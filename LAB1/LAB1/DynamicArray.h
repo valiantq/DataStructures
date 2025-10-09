@@ -47,74 +47,83 @@ private:
     /// </summary>
     int* _array;
 
+    /// <summary>
+    /// Увеличевает вместимость в growthFactor раз.
+    /// </summary>
+    void Grow()
+    {
+        _capacity *= _growthFactor;
+        int* newArray = new int[_capacity];
+        for (int i = 0; i < _size; i++)
+        {
+            newArray[i] = _array[i];
+        }
+        delete[] _array;
+        _array = newArray;
+    }
+
 public:
 
     /// <summary>
     /// Возвращает размер коллекции.
     /// </summary>
-    int GetSize();
+    int GetSize() const;
 
     /// <summary>
     /// Возвращает вместимость массива.
     /// </summary>
-    int GetCapacity();
+    int GetCapacity() const;
 
     /// <summary>
     /// Вовзращает фактор роста массива - число, на которое умножается вместимость при переполнении.
     /// </summary>
-    double GetGrowthFactor();
+    double GetGrowthFactor() const;
 
     /// <summary>
     /// Возвращает внутренний массив.
     /// </summary>
-    int* GetArray();
-
-    /// <summary>
-    /// Добавляет элемент на указанный индекс.
-    /// </summary>
-    void AddElement(int value, int index);
-
-    /// <summary>
-    /// Добавляет элемент в конец.
-    /// </summary>
-    void AddElement(int value);
-
-    /// <summary>
-    /// Удаляет элемент по указанному индексу.
-    /// </summary>
-    void RemoveByIndex(int index);
-
-    /// <summary>
-    /// Удаляет элемент с указанным значением.
-    /// </summary>
-    void RemoveByValue(int value);
+    int* GetArray() const;
 
     /// <summary>
     /// Возвращает значение элемента под указанным индексом.
     /// </summary>
-    int GetElement(int index);
+    int GetElement(int index) const;
+
+    /// <summary>
+    /// Возвращает первый индекс элемента с указанным значением.
+    /// </summary>
+    int LinearSearch(int value) const;
+
+    /// <summary>
+    /// Возвращает первый индекс элемента с указанным значением.
+    /// </summary>
+    int BinarySearch(int value) const;
+
+    /// <summary>
+    /// Добавляет элемент на указанный индекс.
+    /// </summary>
+    void Add(int value, int index);
+
+    /// <summary>
+    /// Добавляет элемент в конец.
+    /// </summary>
+    void Add(int value);
+
+    /// <summary>
+    /// Удаляет элемент по указанному индексу.
+    /// </summary>
+    void RemoveAt(int index);
+
+    /// <summary>
+    /// Удаляет элемент с указанным значением.
+    /// </summary>
+    void Remove(int value);
 
     /// <summary>
     /// Сортирует динамический массив.
     /// </summary>
-    void SortArray();
+    void Sort();
 
-    /// <summary>
-    /// Возвращает первый индекс элемента с указанным значением.
-    /// </summary>
-    int LinearSearch(int value);
-
-    /// <summary>
-    /// Возвращает первый индекс элемента с указанным значением.
-    /// </summary>
-    int BinarySearch(int value);
-
-    //! \breif Создает объект динамического массива на основе заданного c указанной вместимостью и growth factor.
-    //! \param array Массив для копирования.
-    //! \param size Размер указанного массива.
-    //! \param capacity Начальная вместимость.
-    //! \param growthFactor Фактор роста.
-    
     /// <summary>
     /// Создает объект динамического массива c указанной вместимостью и фактором роста на основе данного массива.
     /// </summary>

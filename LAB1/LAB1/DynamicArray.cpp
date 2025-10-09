@@ -3,61 +3,27 @@
 
 using namespace std;
 
-int DynamicArray::GetSize()
+int DynamicArray::GetSize() const
 {
     return _size;
 }
 
-int DynamicArray::GetCapacity()
+int DynamicArray::GetCapacity() const
 {
     return _capacity;
 }
 
-double DynamicArray::GetGrowthFactor()
+double DynamicArray::GetGrowthFactor() const
 {
     return _growthFactor;
 }
 
-int* DynamicArray::GetArray()
+int* DynamicArray::GetArray() const
 {
     return _array;
 }
 
-void DynamicArray::AddElement(int value, int index)
-{
-    throw "Not implemented";
-}
-
-void DynamicArray::AddElement(int value)
-{
-    throw "Not implemented";
-}
-
-void DynamicArray::RemoveByIndex(int index)
-{
-    for (int i = index + 1; i < _size; i++)
-    {
-        _array[i - 1] = _array[i];
-    }
-    _size--;
-}
-
-void DynamicArray::RemoveByValue(int value)
-{
-    int index = LinearSearch(value);
-    if (index == -1)
-    {
-        throw "Element " + to_string(value) + " not found.";
-    }
-
-    for (int i = index + 1; i < _size; i++)
-    {
-        _array[i - 1] = _array[i];
-    }
-    _size--;
-}
-
-int DynamicArray::GetElement(int index)
+int DynamicArray::GetElement(int index) const
 {
     if (index < 0 || index >= _size)
     {
@@ -67,12 +33,7 @@ int DynamicArray::GetElement(int index)
     return _array[index];
 }
 
-void DynamicArray::SortArray()
-{
-    throw "Not implemented";
-}
-
-int DynamicArray::LinearSearch(int value)
+int DynamicArray::LinearSearch(int value) const
 {
     for (int i = 0; i < _size; i++)
     {
@@ -84,7 +45,64 @@ int DynamicArray::LinearSearch(int value)
     return -1;
 }
 
-int DynamicArray::BinarySearch(int value)
+int DynamicArray::BinarySearch(int value) const
+{
+    throw "Not implemented";
+}
+
+void DynamicArray::Add(int value)
+{
+    Add(value, _size);
+}
+
+void DynamicArray::Add(int value, int index)
+{
+    if (index < 0 || index > _size)
+    {
+        throw "Parameter \"index\" was out of range";
+    }
+
+    if (_size == _capacity)
+    {
+        Grow();
+    }
+
+    for (int i = _size; i >= index; i--)
+    {
+        _array[i] = _array[i - 1];
+    }
+
+    _array[index] = value;
+    _size++;
+}
+
+void DynamicArray::Remove(int value)
+{
+    int index = LinearSearch(value);
+    if (index == -1)
+    {
+        throw "Element " + to_string(value) + " not found.";
+    }
+
+    RemoveAt(index);
+}
+
+void DynamicArray::RemoveAt(int index)
+{
+    if (index < 0 || index >= _size)
+    {
+        throw "Parameter \"index\" was out of range";
+    }
+
+    for (int i = index + 1; i < _size; i++)
+    {
+        _array[i - 1] = _array[i];
+    }
+    _array[_size] = 0;
+    _size--;
+}
+
+void DynamicArray::Sort()
 {
     throw "Not implemented";
 }
@@ -95,7 +113,7 @@ DynamicArray::DynamicArray(int* array, int size, int capacity, double growthFact
         throw "Parameter \"size\" was less than 0";
     if (capacity < MIN_CAPACITY)
         throw "Parameter \"capactiy\" was less than minimal of " + to_string(MIN_CAPACITY);
-    if (growthFactor <= MIN_GROWTH_FACTOR)
+    if (growthFactor < MIN_GROWTH_FACTOR)
         throw "Parameter \"growthFactor\" was less than minimal of " + to_string(MIN_GROWTH_FACTOR);
     if (size > capacity)
         throw "Parameter \"capacity\" was less than parameter \"size\"";
