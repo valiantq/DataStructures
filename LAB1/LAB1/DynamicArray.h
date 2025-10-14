@@ -50,17 +50,7 @@ private:
     /// <summary>
     /// Увеличевает вместимость в growthFactor раз.
     /// </summary>
-    void Grow()
-    {
-        _capacity *= _growthFactor;
-        int* newArray = new int[_capacity];
-        for (int i = 0; i < _size; i++)
-        {
-            newArray[i] = _array[i];
-        }
-        delete[] _array;
-        _array = newArray;
-    }
+    void Grow();
 
 public:
 
@@ -95,7 +85,8 @@ public:
     int LinearSearch(int value) const;
 
     /// <summary>
-    /// Возвращает первый индекс элемента с указанным значением.
+    /// Возвращает индекс элемента с указанным значением в отсортированном массиве.
+    /// ВАЖНО: Используется только для отсортированного массива.
     /// </summary>
     int BinarySearch(int value) const;
 

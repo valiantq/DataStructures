@@ -47,7 +47,25 @@ int DynamicArray::LinearSearch(int value) const
 
 int DynamicArray::BinarySearch(int value) const
 {
-    throw "Not implemented";
+    int left = 0;
+    int right = _size;
+    while (left + 1 < right)
+    {
+        int mid = (left + right) / 2;
+        if (value < _array[mid])
+        {
+            right = mid;
+        }
+        else if (value > _array[mid])
+        {
+            left = mid;
+        }
+        else
+        {
+            return mid;
+        }
+    }
+    return -1;
 }
 
 void DynamicArray::Add(int value)
@@ -56,7 +74,7 @@ void DynamicArray::Add(int value)
 }
 
 void DynamicArray::Add(int value, int index)
-{
+ {
     if (index < 0 || index > _size)
     {
         throw "Parameter \"index\" was out of range";
@@ -105,6 +123,20 @@ void DynamicArray::RemoveAt(int index)
 void DynamicArray::Sort()
 {
     throw "Not implemented";
+}
+
+void DynamicArray::Grow()
+{
+    _capacity *= _growthFactor;
+
+    int* newArray = new int[_capacity];
+    for (int i = 0; i < _size; i++)
+    {
+        newArray[i] = _array[i];
+    }
+    delete[] _array;
+
+    _array = newArray;
 }
 
 DynamicArray::DynamicArray(int* array, int size, int capacity, double growthFactor)
