@@ -125,10 +125,12 @@
   <ItemGroup>
     <ClCompile Include="DynamicArray.cpp" />
     <ClCompile Include="LAB1.cpp" />
+    <ClCompile Include="MergeSort.cpp" />
     <ClCompile Include="Print.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DynamicArray.h" />
+    <ClInclude Include="MergeSort.h" />
     <ClInclude Include="Print.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

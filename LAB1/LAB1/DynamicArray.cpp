@@ -1,5 +1,6 @@
 #include <string>
 #include "DynamicArray.h"
+#include "MergeSort.h"
 
 using namespace std;
 
@@ -122,7 +123,7 @@ void DynamicArray::RemoveAt(int index)
 
 void DynamicArray::Sort()
 {
-    throw "Not implemented";
+    MergeSort(_array, 0, _size - 1);
 }
 
 void DynamicArray::Grow()
