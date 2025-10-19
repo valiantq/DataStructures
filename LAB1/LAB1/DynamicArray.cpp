@@ -119,6 +119,12 @@ void DynamicArray::RemoveAt(int index)
     }
     _array[_size] = 0;
     _size--;
+
+    if (_size <= _capacity / _growthFactor &&
+        _capacity / _growthFactor >= MIN_CAPACITY)
+    {
+        Decrease();
+    }
 }
 
 void DynamicArray::Sort()
@@ -129,6 +135,20 @@ void DynamicArray::Sort()
 void DynamicArray::Grow()
 {
     _capacity *= _growthFactor;
+
+    int* newArray = new int[_capacity];
+    for (int i = 0; i < _size; i++)
+    {
+        newArray[i] = _array[i];
+    }
+    delete[] _array;
+
+    _array = newArray;
+}
+
+void DynamicArray::Decrease()
+{
+    _capacity /= _growthFactor;
 
     int* newArray = new int[_capacity];
     for (int i = 0; i < _size; i++)

@@ -48,9 +48,14 @@ private:
     int* _array;
 
     /// <summary>
-    /// Увеличевает вместимость в growthFactor раз.
+    /// Увеличивает вместимость в growthFactor раз.
     /// </summary>
     void Grow();
+
+    /// <summary>
+    /// Уменьшает вместимость в growthFactor раз.
+    /// </summary>
+    void Decrease();
 
 public:
 
