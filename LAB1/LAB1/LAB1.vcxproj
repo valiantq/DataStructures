@@ -130,6 +130,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DynamicArray.h" />
+    <ClInclude Include="LAB1.h" />
     <ClInclude Include="MergeSort.h" />
     <ClInclude Include="Print.h" />
   </ItemGroup>
