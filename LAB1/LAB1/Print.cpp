@@ -5,14 +5,20 @@ using namespace std;
 
 void Print(const DynamicArray& array)
 {
-	cout << "Elements: ";
-	for (int i = 0; i < array.GetSize(); i++)
+	if (array.GetSize() > 0)
 	{
-		cout << array.GetElement(i) << " ";
+		cout << "[";
+		for (int i = 0; i < array.GetSize() - 1; i++)
+		{
+			cout << array.GetElement(i) << ", ";
+		}
+		cout << array.GetElement(array.GetSize() - 1);
+		cout << "]";
 	}
-	cout << endl;
-
-	cout << "Capacity: " << array.GetCapacity() << endl;
-	cout << "Size: " << array.GetSize() << endl;
-	cout << "Growth factor: " << array.GetGrowthFactor() << endl;
+	else
+	{
+		cout << "[empty]";
+	}
+	
+	cout << " - " << array.GetSize() << "/" << array.GetCapacity() << endl;
 }
