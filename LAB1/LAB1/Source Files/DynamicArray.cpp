@@ -75,7 +75,7 @@ void DynamicArray::Add(int value)
 }
 
 void DynamicArray::Add(int value, int index)
- {
+{
     if (index < 0 || index > _size)
     {
         throw "Parameter \"index\" was out of range";
@@ -170,7 +170,7 @@ DynamicArray::DynamicArray(int* array, int size, int capacity, double growthFact
         throw "Parameter \"growthFactor\" was less than minimal of " + to_string(MIN_GROWTH_FACTOR);
     if (size > capacity)
         throw "Parameter \"capacity\" was less than parameter \"size\"";
-    
+
     _capacity = capacity;
     _growthFactor = growthFactor;
     _array = new int[capacity];
@@ -183,13 +183,16 @@ DynamicArray::DynamicArray(int* array, int size, int capacity, double growthFact
 }
 
 DynamicArray::DynamicArray(int* array, int size)
-    : DynamicArray(array, size, size * DEFAULT_GROWTH_FACTOR, DEFAULT_GROWTH_FACTOR) { }
+    : DynamicArray(array, size, size* DEFAULT_GROWTH_FACTOR, DEFAULT_GROWTH_FACTOR) {
+}
 
 DynamicArray::DynamicArray(int capacity)
-    : DynamicArray(new int[capacity], 0, capacity, DEFAULT_GROWTH_FACTOR) { }
+    : DynamicArray(new int[capacity], 0, capacity, DEFAULT_GROWTH_FACTOR) {
+}
 
 DynamicArray::DynamicArray()
-    : DynamicArray(new int[DEFAULT_CAPACITY], 0, DEFAULT_CAPACITY, DEFAULT_GROWTH_FACTOR) { }
+    : DynamicArray(new int[DEFAULT_CAPACITY], 0, DEFAULT_CAPACITY, DEFAULT_GROWTH_FACTOR) {
+}
 
 DynamicArray::~DynamicArray()
 {

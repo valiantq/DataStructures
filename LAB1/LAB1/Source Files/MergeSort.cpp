@@ -36,7 +36,7 @@ void Merge(int* array, int left, int mid, int right)
             array[k] = L[i];
             i++;
         }
-        else 
+        else
         {
             array[k] = R[j];
             j++;

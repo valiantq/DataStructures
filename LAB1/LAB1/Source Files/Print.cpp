@@ -19,6 +19,6 @@ void Print(const DynamicArray& array)
 	{
 		cout << "[empty]";
 	}
-	
+
 	cout << " - " << array.GetSize() << "/" << array.GetCapacity() << endl;
 }
