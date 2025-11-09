@@ -27,6 +27,15 @@ Node* List::GetNodeAt(int index) const
 	return node;
 }
 
+Node* List::GetNodeWithValue(int value) const
+{
+	for (Node* current = _head; current != nullptr; current = current->GetNext())
+	{
+		if (current->GetData() == value) return current;
+	}
+	return nullptr;
+}
+
 void List::Insert(int value, int index)
 {
 	if (index < 0 || index > _size) throw "Index out of range";
@@ -54,23 +63,6 @@ void List::Insert(int value, int index)
 	_size++;
 }
 
-void List::PushBack(int value)
-{
-	if (_size == 0)
-	{
-		AddFirstElement(value);
-		return;
-	}
-
-	Node* newNode = new Node(value);
-
-	_tail->SetNext(newNode);
-	newNode->SetPrevious(_tail);
-	_tail = newNode;
-
-	_size++;
-}
-
 void List::PushFront(int value)
 {
 	if (_size == 0)
@@ -84,6 +76,23 @@ void List::PushFront(int value)
 	_head->SetPrevious(newNode);
 	newNode->SetNext(_head);
 	_head = newNode;
+
+	_size++;
+}
+
+void List::PushBack(int value)
+{
+	if (_size == 0)
+	{
+		AddFirstElement(value);
+		return;
+	}
+
+	Node* newNode = new Node(value);
+
+	_tail->SetNext(newNode);
+	newNode->SetPrevious(_tail);
+	_tail = newNode;
 
 	_size++;
 }
@@ -117,17 +126,6 @@ void List::Sort()
 			}
 		}
 	}
-}
-
-Node* List::GetNodeWithValue(int value) const
-{
-	Node* current = _head;
-	while (current != nullptr)
-	{
-		if (current->GetData() == value) return current;
-		current = current->GetNext();
-	}
-	return nullptr;
 }
 
 void List::Clear()
