@@ -102,6 +102,11 @@ public:
 	List();
 
 	/// <summary>
+	/// Создает экземпляр списка на основе массива.
+	/// </summary>
+	List(int* array, int size);
+
+	/// <summary>
 	/// Очищает ресурсы списка.
 	/// </summary>
 	~List();

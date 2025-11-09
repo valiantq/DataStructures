@@ -146,6 +146,15 @@ List::List()
 	_size = 0;
 }
 
+List::List(int* array, int size)
+	:List()
+{
+	for (int i = 0; i < size; i++)
+	{
+		PushBack(array[i]);
+	}
+}
+
 List::~List()
 {
 	Clear();
