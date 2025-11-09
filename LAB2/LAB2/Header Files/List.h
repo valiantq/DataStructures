@@ -28,6 +28,11 @@ private:
 	/// </summary>
 	void AddFirstElement(int value);
 
+	/// <summary>
+	/// ”дал€ет узел списка.
+	/// </summary>
+	void Remove(Node* node);
+
 public:
 	/// <summary>
 	/// ”казатель на первый элемент списка.
@@ -50,7 +55,8 @@ public:
 	Node* GetNodeAt(int index) const;
 
 	/// <summary>
-	/// ¬озвращает указатель на узел по указанному его значению.
+	/// ¬озвращает указатель на узел c указанном значением
+	/// или nullptr, если такого значени€ в списке нет.
 	/// </summary>
 	Node* GetNodeWithValue(int value) const;
 

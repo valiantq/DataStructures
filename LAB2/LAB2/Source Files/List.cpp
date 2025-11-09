@@ -92,45 +92,42 @@ void List::RemoveAt(int index)
 {
 	if (index < 0 || index >= _size) throw "Index out of range";
 
-	Node* node = GetNodeAt(index);
-	Node* prev = node->GetPrevious();
-	Node* next = node->GetNext();
-
-	if (node == _head)
-	{
-		_head = next;
-	}
-	else
-	{
-		prev->SetNext(node->GetNext());
-	}
-
-	if (node == _tail)
-	{
-		_tail = prev;
-	}
-	else
-	{
-		next->SetPrevious(node->GetPrevious());
-	}
-	
-	delete node;
-	_size--;
+	Remove(GetNodeAt(index));
 }
 
 void List::Remove(int value)
 {
-	throw "Not implemented";
+	Node* node = GetNodeWithValue(value);
+	if (node == nullptr) return;
+	Remove(node);
 }
 
 void List::Sort()
 {
-	throw "Not implemented";
+	for (Node* i = _tail; i != _head; i = i->GetPrevious())
+	{
+		for (Node* j = _head; j != i; j = j->GetNext())
+		{
+			Node* next = j->GetNext();
+			if (j->GetData() > next->GetData())
+			{
+				int temp = next->GetData();
+				next->SetData(j->GetData());
+				j->SetData(temp);
+			}
+		}
+	}
 }
 
 Node* List::GetNodeWithValue(int value) const
 {
-	throw "Not implemented";
+	Node* current = _head;
+	while (current != nullptr)
+	{
+		if (current->GetData() == value) return current;
+		current = current->GetNext();
+	}
+	return nullptr;
 }
 
 void List::Clear()
@@ -165,4 +162,31 @@ void List::AddFirstElement(int value)
 	_head = node;
 	_tail = node;
 	_size = 1;
+}
+
+void List::Remove(Node* node)
+{
+	Node* prev = node->GetPrevious();
+	Node* next = node->GetNext();
+
+	if (node == _head)
+	{
+		_head = next;
+	}
+	else
+	{
+		prev->SetNext(node->GetNext());
+	}
+
+	if (node == _tail)
+	{
+		_tail = prev;
+	}
+	else
+	{
+		next->SetPrevious(node->GetPrevious());
+	}
+
+	delete node;
+	_size--;
 }
