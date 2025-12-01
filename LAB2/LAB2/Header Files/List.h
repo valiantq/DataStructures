@@ -61,6 +61,12 @@ public:
 	Node* GetNodeWithValue(int value) const;
 
 	/// <summary>
+	/// Возвращает индекс элемента с указанным значением.
+	/// Если элемент не найден, возвращает -1.
+	/// </summary>
+	int IndexOf(int value) const;
+
+	/// <summary>
 	/// Добавляет узел на указанный индекс.
 	/// </summary>
 	void Insert(int value, int index);

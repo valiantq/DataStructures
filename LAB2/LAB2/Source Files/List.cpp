@@ -36,6 +36,20 @@ Node* List::GetNodeWithValue(int value) const
 	return nullptr;
 }
 
+int List::IndexOf(int value) const
+{
+	Node* node = GetHead();
+	for (int i = 0; i < _size; i++)
+	{
+		if (node->GetData() == value)
+		{
+			return i;
+		}
+		node = node->GetNext();
+	}
+	return -1;
+}
+
 void List::Insert(int value, int index)
 {
 	if (index < 0 || index > _size) throw "Index out of range";
