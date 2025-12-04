@@ -19,12 +19,24 @@ Node* List::GetNodeAt(int index) const
 {
 	if (index < 0 || index >= _size) throw "Index out of range";
 
-	Node* node = _head;
-	for (int i = 0; i < index; i++)
+	if (index < _size / 2)
 	{
-		node = node->GetNext();
+		Node* node = _head;
+		for (int i = 0; i < index; i++)
+		{
+			node = node->GetNext();
+		}
+		return node;
 	}
-	return node;
+	else
+	{
+		Node* node = _tail;
+		for (int i = _size - 1; i > index; i--)
+		{
+			node = node->GetPrevious();
+		}
+		return node;
+	}
 }
 
 Node* List::GetNodeWithValue(int value) const
