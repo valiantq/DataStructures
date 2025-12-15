@@ -1,4 +1,6 @@
+#include <stdexcept>
 #include "List.h"
+#include "Node.h"
 
 Node* List::GetHead() const
 {
@@ -17,7 +19,7 @@ int List::GetSize() const
 
 Node* List::GetNodeAt(int index) const
 {
-	if (index < 0 || index >= _size) throw "Index out of range";
+	if (index < 0 || index >= _size) throw std::out_of_range("Index out of range");
 
 	if (index < _size / 2)
 	{
@@ -64,7 +66,7 @@ int List::IndexOf(int value) const
 
 void List::Insert(int value, int index)
 {
-	if (index < 0 || index > _size) throw "Index out of range";
+	if (index < 0 || index > _size) throw std::out_of_range("Index out of range");
 
 	if (index == 0)
 	{
@@ -125,7 +127,7 @@ void List::PushBack(int value)
 
 void List::RemoveAt(int index)
 {
-	if (index < 0 || index >= _size) throw "Index out of range";
+	if (index < 0 || index >= _size) throw std::out_of_range("Index out of range");
 
 	Remove(GetNodeAt(index));
 }
@@ -135,6 +137,33 @@ void List::Remove(int value)
 	Node* node = GetNodeWithValue(value);
 	if (node == nullptr) return;
 	Remove(node);
+}
+
+void List::Remove(Node* node)
+{
+	Node* prev = node->GetPrevious();
+	Node* next = node->GetNext();
+
+	if (node == _head)
+	{
+		_head = next;
+	}
+	else
+	{
+		prev->SetNext(node->GetNext());
+	}
+
+	if (node == _tail)
+	{
+		_tail = prev;
+	}
+	else
+	{
+		next->SetPrevious(node->GetPrevious());
+	}
+
+	delete node;
+	_size--;
 }
 
 void List::Sort()
@@ -181,6 +210,15 @@ List::List(int* array, int size)
 	}
 }
 
+List::List(int size)
+	:List()
+{
+	for (int i = 0; i < size; i++)
+	{
+		PushBack(0);
+	}
+}
+
 List::~List()
 {
 	Clear();
@@ -188,38 +226,11 @@ List::~List()
 
 void List::AddFirstElement(int value)
 {
-	if (_size != 0) throw "List already contains elements";
+	if (_size != 0) throw std::logic_error("List already contains elements");
 
 	Node* node = new Node(value);
 
 	_head = node;
 	_tail = node;
 	_size = 1;
-}
-
-void List::Remove(Node* node)
-{
-	Node* prev = node->GetPrevious();
-	Node* next = node->GetNext();
-
-	if (node == _head)
-	{
-		_head = next;
-	}
-	else
-	{
-		prev->SetNext(node->GetNext());
-	}
-
-	if (node == _tail)
-	{
-		_tail = prev;
-	}
-	else
-	{
-		next->SetPrevious(node->GetPrevious());
-	}
-
-	delete node;
-	_size--;
 }

@@ -14,7 +14,7 @@ private:
 	Node* _head;
 
 	/// <summary>
-	/// ”казаетль на последний узел.
+	/// ”казатель на последний узел.
 	/// </summary>
 	Node* _tail;
 
@@ -84,7 +84,6 @@ public:
 	/// <summary>
 	/// ”дал€ет узел по указанному индексу.
 	/// </summary>
-	/// <returns>true, если операци€ успешна, иначе false.</returns>
 	void RemoveAt(int index);
 
 	/// <summary>
@@ -111,6 +110,11 @@ public:
 	/// —оздает экземпл€р списка на основе массива.
 	/// </summary>
 	List(int* array, int size);
+
+	/// <summary>
+	/// —оздает экземпл€р списка указанного размера, инициализированный нул€ми.
+	/// </summary>
+	List(int size);
 
 	/// <summary>
 	/// ќчищает ресурсы списка.

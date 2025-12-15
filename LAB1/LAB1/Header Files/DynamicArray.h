@@ -1,31 +1,31 @@
 #pragma once
 
 /// <summary>
-/// Минимальная вместимость массива.
-/// </summary>
-const int MIN_CAPACITY = 2;
-
-/// <summary>
-/// Минимальный фактор роста массива.
-/// </summary>
-const double MIN_GROWTH_FACTOR = 1.5;
-
-/// <summary>
-/// Вместимость массива по умолчанию.
-/// </summary>
-const int DEFAULT_CAPACITY = 4;
-
-/// <summary>
-/// Фактор роста по умолчанию.
-/// </summary>
-const double DEFAULT_GROWTH_FACTOR = 2;
-
-/// <summary>
-/// Динамичесикй массив типа <int>.
+/// Динамический массив типа <int>.
 /// </summary>
 struct DynamicArray
 {
 private:
+
+    /// <summary>
+    /// Минимальная вместимость массива.
+    /// </summary>
+    static constexpr int MinCapacity = 2;
+
+    /// <summary>
+    /// Минимальный фактор роста массива.
+    /// </summary>
+    static constexpr double MinGrowthFactor = 1.5;
+
+    /// <summary>
+    /// Вместимость массива по умолчанию.
+    /// </summary>
+    static constexpr int DefaultCapacity = 4;
+
+    /// <summary>
+    /// Фактор роста по умолчанию.
+    /// </summary>
+    static constexpr double DefaultGrowthFactor = 2;
 
     /// <summary>
     /// Размер массива.
@@ -70,14 +70,14 @@ public:
     int GetCapacity() const;
 
     /// <summary>
-    /// Вовзращает фактор роста массива - число, на которое умножается вместимость при переполнении.
+    /// Возвращает фактор роста массива - число, на которое умножается вместимость при переполнении.
     /// </summary>
     double GetGrowthFactor() const;
 
     /// <summary>
     /// Возвращает внутренний массив.
     /// </summary>
-    int* GetArray() const;
+    const int* GetArray() const;
 
     /// <summary>
     /// Возвращает значение элемента под указанным индексом.
@@ -131,7 +131,7 @@ public:
     DynamicArray(int* array, int size);
 
     /// <summary>
-    /// Создает объект динамического массива с указанной вместимостью.
+    /// Создает объект динамического массива с указанной вместимостью и нулевым размером.
     /// </summary>
     /// <param name="capacity"></param>
     DynamicArray(int capacity);
@@ -142,7 +142,17 @@ public:
     DynamicArray();
 
     /// <summary>
+    /// Создает новый динамический массив на основе указанного.
+    /// </summary>
+    DynamicArray(const DynamicArray& other);
+
+    /// <summary>
     /// Удаляет объект динамического массива и все его данные.
     /// </summary>
     ~DynamicArray();
+
+    /// <summary>
+    /// Присваивает указанный массив существующему объекту.
+    /// </summary>
+    DynamicArray& operator=(const DynamicArray& other);
 };
