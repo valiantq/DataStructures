@@ -1,28 +1,9 @@
 #include <QueueTwoStack.h>
 #include <Stack.h>
 
-// TODO: Implement
-//bool QueueTwoStack::IsEmpty() const
-//{
-//	return _inStack->Peek() == nullptr
-//}
-
-QueueTwoStack::QueueTwoStack()
+bool QueueTwoStack::IsEmpty() const
 {
-	_inStack = new Stack();
-	_outStack = new Stack();
-}
-
-QueueTwoStack::~QueueTwoStack()
-{
-	delete _inStack;
-	delete _outStack;
-}
-
-void QueueTwoStack::Clear()
-{
-	_inStack->Clear();
-	_outStack->Clear();
+	return _inStack->IsEmpty() && _outStack->IsEmpty();
 }
 
 void QueueTwoStack::Push(int data)
@@ -41,4 +22,43 @@ int QueueTwoStack::Pop()
 		}
 	}
 	return _outStack->Pop();
+}
+
+void QueueTwoStack::Clear()
+{
+	_inStack->Clear();
+	_outStack->Clear();
+}
+
+void QueueTwoStack::Swap(QueueTwoStack& other)
+{
+	_inStack->Swap(*(other._inStack));
+	_outStack->Swap(*(other._outStack));
+}
+
+QueueTwoStack::QueueTwoStack()
+{
+	_inStack = new Stack();
+	_outStack = new Stack();
+}
+
+QueueTwoStack::~QueueTwoStack()
+{
+	delete _inStack;
+	delete _outStack;
+}
+
+QueueTwoStack::QueueTwoStack(const QueueTwoStack& other)
+{
+	_inStack = new Stack(*(other._inStack));
+	_outStack = new Stack(*(other._outStack));
+}
+
+QueueTwoStack& QueueTwoStack::operator=(const QueueTwoStack& other)
+{
+	if (this != &other) return *this;
+
+	QueueTwoStack temp(other);
+	Swap(temp);
+	return *this;
 }

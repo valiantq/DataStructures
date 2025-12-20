@@ -27,7 +27,7 @@ int main()
     Stack stack;
     //RingBuffer ring;
     //QueueRing qRing;
-    QueueTwoStack qTwoStacks;
+    QueueTwoStack queueTwoStacks;
 
     while (true)
     {
@@ -38,7 +38,7 @@ int main()
         if (choice == 1) IOStack::Run(stack);
         //else if (choice == 2) IORingBuffer::Run(ring);
         //else if (choice == 3) IOQueueRing::Run(qRing);
-        else if (choice == 4) IOQueueTwoStack::Run(qTwoStacks);
+        else if (choice == 4) IOQueueTwoStack::Run(queueTwoStacks);
         else if (choice == 5) break;
     }
 

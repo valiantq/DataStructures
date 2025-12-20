@@ -50,7 +50,6 @@ void Stack::Swap(Stack& other)
 	other._top = temp;
 }
 
-
 Stack::Stack()
 {
 	_top = nullptr;
