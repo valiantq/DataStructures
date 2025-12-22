@@ -20,10 +20,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Header Files\IORingBuffer.cpp" />
+    <ClCompile Include="Source FIles\IOQueueRingBuffer.cpp" />
     <ClCompile Include="Source FIles\IOQueueTwoStack.cpp" />
     <ClCompile Include="Source FIles\IOStack.cpp" />
     <ClCompile Include="Source FIles\LAB3.cpp" />
     <ClCompile Include="Source FIles\Node.cpp" />
+    <ClCompile Include="Source FIles\QueueRingBuffer.cpp" />
     <ClCompile Include="Source FIles\QueueTwoStack.cpp" />
     <ClCompile Include="Source FIles\ReadInt.cpp" />
     <ClCompile Include="Source FIles\RingBuffer.cpp" />

@@ -19,7 +19,7 @@ private:
 	Stack* _outStack;
 public:
 	/// <summary>
-	/// Возвращает true, если стек пуст, иначе false.
+	/// Возвращает true, если очередь пуста, иначе false.
 	/// </summary>
 	bool IsEmpty() const;
 

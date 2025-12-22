@@ -14,9 +14,9 @@ private:
 	RingBuffer* _buffer = new RingBuffer();
 public:
 	/// <summary>
-	/// Очищает очередь.
+	/// Возвращает true, если очередь пуста, иначе false.
 	/// </summary>
-	void ClearQueue();
+	bool IsEmpty() const;
 
 	/// <summary>
 	/// Добавляет элемент в очередь.
@@ -29,12 +29,37 @@ public:
 	int Pop();
 
 	/// <summary>
-	/// Создает структуру данных очереди на кольцевом буфере.
+	/// Удаляет все элементы из очереди.
+	/// </summary>
+	void Clear();
+
+	/// <summary>
+	/// Меняет содержимое данной очереди с другой.
+	/// </summary>
+	void Swap(QueueRingBuffer& other);
+
+	/// <summary>
+	/// Создает объект очереди на кольцевом буфере.
 	/// </summary>
 	QueueRingBuffer();
 
 	/// <summary>
-	/// Освобождает память.
+	/// Создает объект очереди на кольцевом буфере с укзанной вместимостью
+	/// </summary>
+	QueueRingBuffer(int capacity);
+
+	/// <summary>
+	/// Создает объект очереди на двух стеках, копируя элементы из другого объекта.
+	/// </summary>
+	QueueRingBuffer(const QueueRingBuffer& other);
+
+	/// <summary>
+	/// Удаляет объект очереди из памяти.
 	/// </summary>
 	~QueueRingBuffer();
+
+	/// <summary>
+	/// Очищает данную очередь и копирует все значения из другой.
+	/// </summary>
+	QueueRingBuffer& operator=(const QueueRingBuffer& other);
 };
