@@ -11,7 +11,7 @@
 #include <iostream>
 #include <ReadInt.h>
 
-void PrintMenu()
+static void PrintMenu()
 {
     std::cout << "=== Main Menu ===\n";
     std::cout << "1. Stack\n";
