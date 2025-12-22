@@ -25,7 +25,7 @@ void PrintMenu()
 int main()
 {
     Stack stack;
-    //RingBuffer ring;
+    RingBuffer ring(8);
     //QueueRing qRing;
     QueueTwoStack queueTwoStacks;
 
@@ -36,11 +36,9 @@ int main()
         int choice = ReadInt();
 
         if (choice == 1) IOStack::Run(stack);
-        //else if (choice == 2) IORingBuffer::Run(ring);
+        else if (choice == 2) IORingBuffer::Run(ring);
         //else if (choice == 3) IOQueueRing::Run(qRing);
         else if (choice == 4) IOQueueTwoStack::Run(queueTwoStacks);
         else if (choice == 5) break;
     }
-
-    return 0;
 }
