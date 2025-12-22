@@ -61,7 +61,18 @@ int RingBuffer::Get()
 
 void RingBuffer::Resize()
 {
-	throw "Not implemented yet";
+	int* newArray = new int[_capacity * 2];
+	for (int i = 0; i < GetSize(); i++)
+	{
+		newArray[i] = _array[(_tail + i) % _capacity];
+	}
+
+	delete[] _array;
+	_array = newArray;
+	_capacity *= 2;
+	_tail = 0;
+	_head = GetSize();
+	_isFull = false;
 }
 
 void RingBuffer::Clear()
@@ -87,6 +98,7 @@ RingBuffer::RingBuffer(const RingBuffer& other)
 	_capacity = other._capacity;
 	_head = other._head;
 	_tail = other._tail;
+	_isFull = other._isFull;
 	_array = new int[_capacity];
 	for (int i = 0; i < _capacity; i++)
 	{
@@ -96,7 +108,27 @@ RingBuffer::RingBuffer(const RingBuffer& other)
 
 RingBuffer& RingBuffer::operator=(const RingBuffer& other)
 {
-	throw "Not implemented yet";
+	if (this == &other)
+	{
+		return *this;
+	}
+
+	int* newArray = new int[other._capacity];
+
+	for (int i = 0; i < other._capacity; i++)
+	{
+		newArray[i] = other._array[i];
+	}
+
+	delete[] _array;
+
+	_array = newArray;
+	_capacity = other._capacity;
+	_head = other._head;
+	_tail = other._tail;
+	_isFull = other._isFull;
+
+	return *this;
 }
 
 RingBuffer::~RingBuffer()
