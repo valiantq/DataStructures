@@ -234,14 +234,15 @@ HashTable::~HashTable()
 
 unsigned int HashTable::GetIndex(const std::string& key, int capacity) const
 {
-	unsigned int hash = GetHash(key);
+	auto hash = static_cast<unsigned int>(GetHash(key));
 	return hash % capacity;
 }
 
 unsigned int HashTable::GetStep(const std::string& key) const
 {
-	unsigned int hash = GetHash(key + "_step");
-	return (hash % (_capacity - 1)) + 1;
+	auto hash = static_cast<unsigned int>(GetHash(key));
+	unsigned int secondaryHash = hash ^ 0x5BD1E995;
+	return (secondaryHash % (_capacity - 1)) + 1;
 }
 
 int HashTable::GetHash(const std::string& key) const

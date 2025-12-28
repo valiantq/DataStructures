@@ -60,7 +60,7 @@ private:
 	//! \brief Вычисляет индекс [0; capacity) для заданного ключа c помощью хэш-функции.
 	unsigned int GetIndex(const std::string& key, int capacity) const;
 
-	//! \brief Вторая хеш-функция для вычисления шага
+	//! \brief Вычисляет шаг последовательности проб для указанного ключа.
 	unsigned int GetStep(const std::string& key) const;
 
 	//! \brief Используемая хэш-функция.

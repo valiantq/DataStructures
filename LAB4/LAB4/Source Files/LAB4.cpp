@@ -6,7 +6,6 @@
 
 #include "ReadInt.h"
 #include <iostream>
-#include <string>
 
 static void PrintMenu()
 {
