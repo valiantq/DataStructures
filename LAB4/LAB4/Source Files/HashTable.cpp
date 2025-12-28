@@ -4,14 +4,13 @@
 #include <string>
 #include <stdexcept>
 
-#include <iostream>
-#include <iomanip>
 
+KeyValuePair HashTable::_deleted("", 0);
 
-static KeyValuePair DeletedEntryStub("", 0);
-
-//! \brief Маркер для удаленных объектов.
-static KeyValuePair* DELETED = &DeletedEntryStub;
+KeyValuePair* HashTable::GetDeletedMarker()
+{
+	return &_deleted;
+}
 
 int HashTable::GetSize() const
 {
@@ -23,34 +22,21 @@ int HashTable::GetCapacity() const
 	return _capacity;
 }
 
-void HashTable::PrintDebug() const
+KeyValuePair** HashTable::GetBucketsCopy() const
 {
-	std::cout << "--- Hash Table Dump---\n";
-	std::cout << "Capacity: " << _capacity << "\n";
-	std::cout << "Size: " << _size << "\n";
-	std::cout << "Load factor: " << (double)_size / _capacity << "\n";
-
-	for (int i = 0; i < _capacity; ++i)
+	KeyValuePair** bucketsCopy = new KeyValuePair*[_capacity];
+	for (int i = 0; i < _capacity; i++)
 	{
-		int indexLength = std::to_string(_capacity - 1).length();
-		std::cout << "[" << std::setw(indexLength) << i << "] ";
-
-		KeyValuePair* item = _buckets[i];
-		if (item == nullptr)
+		if (_buckets[i] == nullptr || _buckets[i] == GetDeletedMarker())
 		{
-			std::cout << "{ EMPTY }\n";
-		}
-		else if (item == DELETED)
-		{
-			std::cout << "{ DELETED }\n";
+			bucketsCopy[i] = _buckets[i];
 		}
 		else
 		{
-			std::cout << "{ " << item->GetKey()
-				<< ":" << item->GetValue() << " }\n";
+			bucketsCopy[i] = new KeyValuePair(_buckets[i]->GetKey(), _buckets[i]->GetValue());
 		}
 	}
-	std::cout << "-------------------------\n";
+	return bucketsCopy;
 }
 
 int HashTable::GetValue(const std::string& key) const
@@ -77,7 +63,7 @@ bool HashTable::TryGetValue(const std::string& key, int& outValue) const
 		KeyValuePair* current = _buckets[hashIndex];
 		if (current == nullptr) return false;
 
-		if (current != DELETED && current->GetKey() == key)
+		if (current != GetDeletedMarker() && current->GetKey() == key)
 		{
 			outValue = current->GetValue();
 			return true;
@@ -115,7 +101,7 @@ void HashTable::Insert(const std::string& key, int value)
 			_size++;
 			return;
 		}
-		else if (current == DELETED && firstDeletedIndex == -1)
+		else if (current == GetDeletedMarker() && firstDeletedIndex == -1)
 		{
 			firstDeletedIndex = hashIndex;
 		}
@@ -152,10 +138,10 @@ void HashTable::Remove(const std::string& key)
 		{
 			throw std::out_of_range("Element not found");
 		}
-		else if (current != DELETED && current->GetKey() == key)
+		else if (current != GetDeletedMarker() && current->GetKey() == key)
 		{
 			delete current;
-			_buckets[hashIndex] = DELETED;
+			_buckets[hashIndex] = GetDeletedMarker();
 			_size--;
 			return;
 		}
@@ -184,10 +170,10 @@ void HashTable::Resize(int newCapacity)
 	_capacity = newCapacity;
 	_buckets = new KeyValuePair*[newCapacity]();
 
-	for (int i = 0; i < oldCapacity; ++i)
+	for (int i = 0; i < oldCapacity; i++)
 	{
 		KeyValuePair* item = oldBuckets[i];
-		if (item != nullptr && item != DELETED)
+		if (item != nullptr && item != GetDeletedMarker())
 		{
 			unsigned int hashIndex = GetIndex(item->GetKey(), _capacity);
 			int step = GetStep(item->GetKey());
@@ -220,9 +206,9 @@ HashTable::HashTable(int capacity)
 
 HashTable::~HashTable()
 {
-	for (int i = 0; i < _capacity; ++i)
+	for (int i = 0; i < _capacity; i++)
 	{
-		if (_buckets[i] != DELETED)
+		if (_buckets[i] != GetDeletedMarker())
 		{
 			delete _buckets[i];
 		}

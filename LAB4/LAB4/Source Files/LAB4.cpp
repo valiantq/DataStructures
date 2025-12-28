@@ -3,7 +3,6 @@
 
 #include "IOHashTable.h"
 #include "IODictionary.h"
-
 #include "ReadInt.h"
 #include <iostream>
 
@@ -19,7 +18,7 @@ static void PrintMenu()
 int main()
 {
     HashTable hashTable;
-    //Dictionary dictionary;
+    Dictionary dictionary;
 
     while (true)
     {
@@ -28,7 +27,7 @@ int main()
         int choice = ReadInt();
 
         if (choice == 1) IOHashTable::Run(hashTable);
-        //else if (choice == 2) IODictionary::Run(dictionary);
+        else if (choice == 2) IODictionary::Run(dictionary);
         else if (choice == 3) break;
     }
 }

@@ -19,6 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source Files\Dictionary.cpp" />
+    <ClCompile Include="Source Files\IODictionary.cpp" />
+    <ClCompile Include="Source Files\Print.cpp" />
     <ClCompile Include="Source Files\ReadInt.cpp" />
     <ClCompile Include="Source Files\HashFunctions.cpp" />
     <ClCompile Include="Source Files\HashTable.cpp" />
@@ -30,6 +33,7 @@
     <ClInclude Include="Header Files\Dictionary.h" />
     <ClInclude Include="Header Files\HashFunctions.h" />
     <ClInclude Include="Header Files\IODictionary.h" />
+    <ClInclude Include="Header Files\Print.h" />
     <ClInclude Include="Header Files\ReadInt.h" />
     <ClInclude Include="Header Files\HashTable.h" />
     <ClInclude Include="Header Files\IOHashTable.h" />

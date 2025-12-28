@@ -4,12 +4,13 @@
 
 #include <iostream>
 #include <string>
+#include "Print.h"  
 
 namespace
 {
     void PrintMenu()
     {
-        std::cout << "=== Hash Table Main Menu ===\n";
+        std::cout << "=== Hash Table Menu ===\n";
         std::cout << "1. Add key-value pair\n";
         std::cout << "2. Remove by key\n";
         std::cout << "3. Find value by key\n";
@@ -22,7 +23,7 @@ void IOHashTable::Run(HashTable& hashTable)
 {
     while (true)
     {
-        hashTable.PrintDebug();
+        Print(hashTable);
 		std::cout << "\n";
         PrintMenu();
 

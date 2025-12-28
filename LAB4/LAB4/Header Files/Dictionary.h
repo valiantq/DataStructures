@@ -1,37 +1,42 @@
 #pragma once
 
 #include "HashTable.h"
+#include "KeyValuePair.h"
 #include <string>
 
 //! \brief Структура данных словарь.
 struct Dictionary
 {
 private:
-	//! \brief Массив пары "ключ-значения".
+	//! \brief Хэш-таблица, хранящая пары ключ-значение.
 	HashTable* _hashTable;
 public:
-	//! \brief Создает структуру данных словарь.
-	Dictionary();
-
-	//! \brief Освобождает память.
-	~Dictionary();
+	//! \brief Возвращает текущее количество пар "ключ-значение" в словаре.
+	int GetSize() const;
 
 	//! \brief Устанавливает значение по указанному ключу.
-	//! \param key Ключ.
-	//! \param value Значение.
-	void SetValue(std::string key, int value);
+	//! Если ключ уже существует, обновляет значение.
+	void SetValue(const std::string& key, int value);
 
 	//! \brief Возвращает значение по ключу.
-	//! \param key Ключ.
-	//! \return Значение.
-	int GetValue(std::string key);
+	int GetValue(const std::string& key) const;
 
 	//! \brief Удаляет пару "ключ-значение".
-	//! \param key Ключ.
-	void RemoveKeyValue(std::string key);
+	//! Если ключ не найден, выбрасывает std::out_of_range.
+	void Remove(const std::string& key);
 
-	//! \brief Проверяет есть ли ключ в словаре.
-	//! \param key Ключ.
-	//! \return True если существует такой ключ в словаре. Иначе False.
-	bool HasKey(std::string key);
+	//! \brief Возвращает true, если ключ есть в словаре, иначе false.
+	bool HasKey(const std::string& key) const;
+
+	//! \brief Очищает словарь.
+	void Clear();
+
+	//! \brief Возвращает все пары "ключ-значение" в словаре.
+	KeyValuePair** GetAllPairs() const;
+
+	//! \brief Создает экзмепляр словаря.
+	Dictionary();
+
+	//! \brief Удаляет экземпляр словаря из памяти.
+	~Dictionary();
 };

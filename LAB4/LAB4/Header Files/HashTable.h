@@ -7,8 +7,11 @@
 struct HashTable
 {
 private:
+	//! \brief Маркер для удаленных объектов.
+	static KeyValuePair _deleted;
+
 	//! \brief Начальное значение ёмкости по умолчанию.
-	const int DefaultCapacity = 11;
+	static const int DefaultCapacity = 11;
 
 	//! \brief Массив указателей на пары ключ-значение.
 	KeyValuePair** _buckets;
@@ -21,6 +24,9 @@ private:
 	int _size;
 
 public:
+	//! \brief Возвращает маркер удаленного элемента.
+	static KeyValuePair* GetDeletedMarker();
+
 	//! \brief Инициализирует таблицу с вместимостью по умолчанию.
 	HashTable();
 
@@ -36,8 +42,8 @@ public:
 	//! \brief Возвращает вместимость таблицы.
 	int GetCapacity() const;
 
-	//! \brief Выводит хэш-таблицу в консоль.
-	void PrintDebug() const;
+	//! \brief Возвращает копию массива указателей на пары ключ-значение.
+	KeyValuePair** GetBucketsCopy() const;
 
 	//! \brief Возвращает значение по ключу.
 	//! Если ключ не найден, выбрасывает std::out_of_range.
@@ -48,6 +54,7 @@ public:
 	bool TryGetValue(const std::string& key, int& outValue) const;
 
 	//! \brief Вставляет пару "ключ-значение" в хеш-таблицу.
+	//! Если пара с данным ключом уже существует, обновляет значение.
 	void Insert(const std::string& key, int value);
 
 	//! \brief Удаляет пару "ключ-значение" по ключу из хеш-таблицы.
