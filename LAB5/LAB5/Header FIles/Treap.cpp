@@ -54,17 +54,37 @@ Node* Treap::InsertUnoptimized(int key, int priority)
 
 Node* Treap::InsertOptimized(int key, int priority)
 {
-	throw "Not implemented";
+    Node* existing = GetElement(key);
+    if (existing) return existing;
+
+    TreapNode* node = new TreapNode(key, priority);
+    _root = InsertOptimizedRecursive(_root, node);
+    return node;
 }
 
 Node* Treap::RemoveUnoptimized(int key)
 {
-	throw "Not implemented";
+    Node* left = nullptr;
+    Node* element = nullptr;    
+    Node* right = nullptr;
+
+    Split(_root, key, left, right);
+    Split(right, key + 1, element, right);
+    _root = Merge(left, right);
+
+    if (element)
+    {
+        element->SetLeft(nullptr);
+        element->SetRight(nullptr);
+    }
+    return element;
 }
 
 Node* Treap::RemoveOptimized(int key)
 {
-	throw "Not implemented";
+    TreapNode* removed = nullptr;
+    _root = RemoveOptimizedRecursive(_root, key, removed);
+    return removed;
 }
 
 Treap::Treap()
@@ -159,4 +179,57 @@ int Treap::GetHeightRecursive(Node* root)
 {
     if (root == nullptr) return 0;
     return 1 + std::max(GetHeightRecursive(root->GetLeft()), GetHeightRecursive(root->GetRight()));
+}
+
+Node* Treap::InsertOptimizedRecursive(Node* root, Node* node)
+{
+    if (!root) return node;
+
+    if (node->GetPriority() > root->GetPriority())
+    {
+        Node* left = nullptr;
+        Node* right = nullptr;
+        Split(root, node->GetKey(), left, right);
+
+        node->SetLeft(left);
+        node->SetRight(right);
+        return node;
+    }
+
+    if (node->GetKey() < root->GetKey())
+    {
+        root->SetLeft(InsertOptimizedRecursive(root->GetLeft(), node));
+    }
+    else
+    {
+        root->SetRight(InsertOptimizedRecursive(root->GetRight(), node));
+    }
+    return root;
+}
+
+Node* Treap::RemoveOptimizedRecursive(Node* root, int key, Node*& removed)
+{
+    if (!root) return nullptr;
+
+    if (key == root->GetKey())
+    {
+        removed = root;
+
+        Node* newRoot = Merge(root->GetLeft(), root->GetRight());
+
+        root->SetLeft(nullptr);
+        root->SetRight(nullptr);
+
+        return newRoot;
+    }
+
+    if (key < root->GetKey())
+    {
+        root->SetLeft(RemoveOptimizedRecursive(root->GetLeft(), key, removed));
+    }
+    else 
+    {
+        root->SetRight(RemoveOptimizedRecursive(root->GetRight(), key, removed));
+    }
+    return root;
 }
