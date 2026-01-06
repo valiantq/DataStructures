@@ -19,14 +19,14 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Header FIles\Treep.cpp" />
+    <ClCompile Include="Header FIles\Treap.cpp" />
     <ClCompile Include="Source FIles\BinaryTree.cpp" />
     <ClCompile Include="Source FIles\BinaryTreeNode.cpp" />
     <ClCompile Include="Source FIles\IOBinaryTree.cpp" />
     <ClCompile Include="Source FIles\LAB5.cpp" />
     <ClCompile Include="Source FIles\Print.cpp" />
     <ClCompile Include="Source FIles\ReadInt.cpp" />
-    <ClCompile Include="Source FIles\TreepNode.cpp" />
+    <ClCompile Include="Source FIles\TreapNode.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Header FIles\BinaryTree.h" />
@@ -34,8 +34,8 @@
     <ClInclude Include="Header FIles\IOBinaryTree.h" />
     <ClInclude Include="Header FIles\Print.h" />
     <ClInclude Include="Header FIles\ReadInt.h" />
-    <ClInclude Include="Header FIles\Treep.h" />
-    <ClInclude Include="Header FIles\TreepNode.h" />
+    <ClInclude Include="Header FIles\Treap.h" />
+    <ClInclude Include="Header FIles\TreapNode.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

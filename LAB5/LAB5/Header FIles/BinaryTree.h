@@ -6,7 +6,7 @@
 struct BinaryTree {
 public:
 
-	//! \brief ¬озвращает узел с минимальным значением.
+	//! \brief ¬озвращает корневой узел дерева.
 	BinaryTreeNode* GetRoot() const;
 
 	//! \brief ¬озвращает указатель на узел с минимальным значением.

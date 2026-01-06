@@ -33,10 +33,10 @@
     <ClCompile Include="Source FIles\ReadInt.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Source FIles\TreepNode.cpp">
+    <ClCompile Include="Source FIles\TreapNode.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Header FIles\Treep.cpp">
+    <ClCompile Include="Header FIles\Treap.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
@@ -56,10 +56,10 @@
     <ClInclude Include="Header FIles\ReadInt.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Header FIles\TreepNode.h">
+    <ClInclude Include="Header FIles\TreapNode.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Header FIles\Treep.h">
+    <ClInclude Include="Header FIles\Treap.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>

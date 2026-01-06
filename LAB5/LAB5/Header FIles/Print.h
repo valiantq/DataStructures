@@ -1,25 +1,14 @@
 #pragma once
 
 #include "BinaryTree.h"
-#include "BinaryTreeNode.h"
-#include <vector>
-#include <string>
-
-namespace
-{
-    void MakeTreeMatrix(
-        BinaryTreeNode* root,
-        std::vector<std::vector<std::string>>& ans,
-        int row,
-        int left,
-        int right);
-
-    std::vector<std::vector<std::string>> GetTreeMatrix(const BinaryTree& tree);
-}
+#include "Treap.h"
 
 /// <summary>
-/// ¬ыводит бинарное дерево в консоль.
+/// ¬ыводит бинарное дерево поиска в консоль.
 /// </summary>
-/// <param name="tree"></param>
 void Print(const BinaryTree& tree);
 
+/// <summary>
+/// ¬ыводит декартого дерево в консоль.
+/// </summary>
+void Print(const Treap& tree);

@@ -3,30 +3,26 @@
 #include <algorithm>
 #include <stdexcept>
 
-BinaryTreeNode* BinaryTree::GetRoot() const
+using Node = BinaryTreeNode;
+
+Node* BinaryTree::GetRoot() const
 {
 	return _root;
 }
 
-BinaryTreeNode* BinaryTree::GetMin() const
+Node* BinaryTree::GetMin() const
 {
-	BinaryTreeNode* root = GetRoot();
-	if (root == nullptr) return nullptr;
-	return GetMinRecursive(root);
+	return GetMinRecursive(_root);
 }
 
-BinaryTreeNode* BinaryTree::GetMax() const
+Node* BinaryTree::GetMax() const
 {
-	BinaryTreeNode* root = GetRoot();
-	if (root == nullptr) return nullptr;
-	return GetMaxRecursive(root);
+	return GetMaxRecursive(_root);
 }
 
-BinaryTreeNode* BinaryTree::GetElement(int value) const
+Node* BinaryTree::GetElement(int value) const
 {
-	BinaryTreeNode* root = GetRoot();
-	if (root == nullptr) return nullptr;
-	return SearchRecursive(root, value);
+	return SearchRecursive(_root, value);
 }
 
 int BinaryTree::GetHeight() const
@@ -36,10 +32,10 @@ int BinaryTree::GetHeight() const
 
 void BinaryTree::Add(int value)
 {
-	BinaryTreeNode* root = GetRoot();
+	Node* root = GetRoot();
 	if (root == nullptr)
 	{
-		_root = new BinaryTreeNode(value);
+		_root = new Node(value);
 		return;
 	}
 
@@ -48,7 +44,7 @@ void BinaryTree::Add(int value)
 
 bool BinaryTree::Remove(int value)
 {
-	BinaryTreeNode* root = GetRoot();
+	Node* root = GetRoot();
 	if (root == nullptr) return false;
 
 	_root = RemoveRecursive(root, value);
@@ -67,27 +63,27 @@ BinaryTree::~BinaryTree()
 
 // Private
 
-BinaryTreeNode* BinaryTree::GetMinRecursive(BinaryTreeNode* root)
+Node* BinaryTree::GetMinRecursive(Node* root)
 {
 	if (root == nullptr) return nullptr;
 	if (root->GetLeft() == nullptr) return root;
 	return GetMinRecursive(root->GetLeft());
 }
 
-BinaryTreeNode* BinaryTree::GetMaxRecursive(BinaryTreeNode* root)
+Node* BinaryTree::GetMaxRecursive(Node* root)
 {
 	if (root == nullptr) return nullptr;
 	if (root->GetRight() == nullptr) return root;
 	return GetMaxRecursive(root->GetRight());
 }
 
-int BinaryTree::GetHeightRecursive(BinaryTreeNode* root)
+int BinaryTree::GetHeightRecursive(Node* root)
 {
 	if (root == nullptr) return 0;
 	return 1 + std::max(GetHeightRecursive(root->GetLeft()), GetHeightRecursive(root->GetRight()));
 }
 
-BinaryTreeNode* BinaryTree::SearchRecursive(BinaryTreeNode* root, int value)
+Node* BinaryTree::SearchRecursive(Node* root, int value)
 {
 	if (root == nullptr) return nullptr;
 	if (value == root->GetData()) return root;
@@ -101,13 +97,13 @@ BinaryTreeNode* BinaryTree::SearchRecursive(BinaryTreeNode* root, int value)
 	}
 }
 
-void BinaryTree::AddRecursive(BinaryTreeNode* root, int value)
+void BinaryTree::AddRecursive(Node* root, int value)
 {
 	if (value < root->GetData())
 	{
 		if (root->GetLeft() == nullptr)
 		{
-			root->SetLeft(new BinaryTreeNode(value));
+			root->SetLeft(new Node(value));
 		}
 		else
 		{
@@ -118,7 +114,7 @@ void BinaryTree::AddRecursive(BinaryTreeNode* root, int value)
 	{
 		if (root->GetRight() == nullptr)
 		{
-			root->SetRight(new BinaryTreeNode(value));
+			root->SetRight(new Node(value));
 		}
 		else
 		{
@@ -131,7 +127,7 @@ void BinaryTree::AddRecursive(BinaryTreeNode* root, int value)
 	}
 }
 
-BinaryTreeNode* BinaryTree::RemoveRecursive(BinaryTreeNode* root, int data)
+Node* BinaryTree::RemoveRecursive(Node* root, int data)
 {
 	if (root == nullptr) return nullptr;
 
@@ -149,7 +145,7 @@ BinaryTreeNode* BinaryTree::RemoveRecursive(BinaryTreeNode* root, int data)
 	// Node found
 	else if (root->GetLeft() == nullptr)
 	{
-		BinaryTreeNode* temp = root->GetRight();
+		Node* temp = root->GetRight();
 
 		root->SetRight(nullptr);
 		delete root;
@@ -158,7 +154,7 @@ BinaryTreeNode* BinaryTree::RemoveRecursive(BinaryTreeNode* root, int data)
 	}
 	else if (root->GetRight() == nullptr)
 	{
-		BinaryTreeNode* temp = root->GetLeft();
+		Node* temp = root->GetLeft();
 
 		root->SetLeft(nullptr);
 		delete root;
@@ -166,7 +162,7 @@ BinaryTreeNode* BinaryTree::RemoveRecursive(BinaryTreeNode* root, int data)
 		return temp;
 	}
 
-	BinaryTreeNode* minNode = GetMinRecursive(root->GetRight());
+	Node* minNode = GetMinRecursive(root->GetRight());
 
 	root->SetData(minNode->GetData());
 	root->SetRight(RemoveRecursive(root->GetRight(), minNode->GetData()));
