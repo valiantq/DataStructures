@@ -1,9 +1,9 @@
 #include "IOBinaryTree.h"
 #include "BinaryTree.h"
-#include <iostream>
 #include "Print.h"
 #include "ReadInt.h"
-#include <BinaryTreeNode.h>
+#include "BinaryTreeNode.h"
+#include <iostream>
 
 namespace
 {

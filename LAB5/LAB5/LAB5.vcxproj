@@ -23,6 +23,7 @@
     <ClCompile Include="Source FIles\BinaryTree.cpp" />
     <ClCompile Include="Source FIles\BinaryTreeNode.cpp" />
     <ClCompile Include="Source FIles\IOBinaryTree.cpp" />
+    <ClCompile Include="Source FIles\IOTreap.cpp" />
     <ClCompile Include="Source FIles\LAB5.cpp" />
     <ClCompile Include="Source FIles\Print.cpp" />
     <ClCompile Include="Source FIles\ReadInt.cpp" />
@@ -32,6 +33,7 @@
     <ClInclude Include="Header FIles\BinaryTree.h" />
     <ClInclude Include="Header FIles\BinaryTreeNode.h" />
     <ClInclude Include="Header FIles\IOBinaryTree.h" />
+    <ClInclude Include="Header FIles\IOTreap.h" />
     <ClInclude Include="Header FIles\Print.h" />
     <ClInclude Include="Header FIles\ReadInt.h" />
     <ClInclude Include="Header FIles\Treap.h" />

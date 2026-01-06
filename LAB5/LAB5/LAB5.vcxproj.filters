@@ -39,6 +39,9 @@
     <ClCompile Include="Header FIles\Treap.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="Source FIles\IOTreap.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Header FIles\BinaryTreeNode.h">
@@ -60,6 +63,9 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Header FIles\Treap.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Header FIles\IOTreap.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,30 +1,39 @@
-﻿#include "IOBinaryTree.h"
-#include "BinaryTree.h"
+﻿#include "BinaryTree.h"
 #include "Treap.h"
-//#include "IOTreap.h"
-
-//#include <string>
+#include "IOBinaryTree.h"
+#include "IOTreap.h"
+#include "ReadInt.h"
 #include <iostream>
-#include "Print.h"
-#include <cstdlib>
-//#include <iomanip>
-
 
 int main()
 {
     BinaryTree tree;
     Treap treap;
 
-	//IOBinaryTree::Run(tree);
-
-    for (int i = 0; i < 10; i++)
+    while (true)
     {
-        int key = std::rand() % 100;
-        int priority = std::rand() % 100;
-        if (!treap.GetElement(key))
+        std::cout << "=== Main Menu ===\n";
+        std::cout << "1. Binary Search Tree\n";
+        std::cout << "2. Treap\n";
+		std::cout << "3. Exit\n";
+        std::cout << "Choice: ";
+
+        int choice = ReadInt();
+        if (choice == 1)
         {
-            treap.InsertUnoptimized(key, priority);
+            IOBinaryTree::Run(tree);
         }
-    }
-    Print(treap);
+        else if (choice == 2)
+        {
+            IOTreap::Run(treap);
+        }
+		else if (choice == 3)
+        {
+            break;
+        }
+        else
+        {
+			std::cout << "Invalid choice. Please try again.\n";
+        }
+	}
 }
